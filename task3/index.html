@@ -1,0 +1,226 @@
+<html>
+
+<head>
+  <title>Netfix</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: black;
+      color: white;
+
+    }
+
+    .hero {
+      padding: 70px;
+      background: linear-gradient(90deg, brown, black, black, black);
+      color: white;
+      font-size: 30px;
+    }
+
+    h1 {
+      font-size: 80px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 48px;
+      margin-bottom: 24px;
+    }
+
+    .button {
+      display: flex;
+      gap: 12px;
+    }
+
+    .play {
+      padding: 10px 20px;
+      background-color: white;
+      cursor: pointer;
+      font-size: 40px;
+
+    }
+
+    .play:hover {
+      background-color: black;
+      color: white;
+    }
+
+    .info {
+      padding: 10px 20px;
+      background-color: gray;
+      cursor: pointer;
+      color: white;
+      font-size: 40px;
+    }
+
+    .info:hover {
+      background-color: black;
+      color: white;
+    }
+
+    .content {
+      padding: 70px;
+    }
+
+    .row {
+      margin-bottom: 25px;
+    }
+
+    .cards {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding: 5px;
+    }
+
+    .card {
+      flex: 0 0 200px;
+      height: 90px;
+      padding: 10px;
+      display: flex;
+      align-items: flex-end;
+      border-radius: 5px;
+      font-size: 23px;
+      font-weight: bold;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px white;
+    }
+
+    .pink {
+      background-color: pink;
+
+    }
+
+    .blue {
+      background-color: blue;
+
+    }
+
+    .yellow {
+      background-color: yellow;
+      color: black;
+
+    }
+
+    .cyan {
+      background-color: cyan;
+
+    }
+
+    .red {
+      background-color: red;
+
+    }
+
+    .dark {
+      background-color: #3c5971;
+
+    }
+
+    @media (max-width: 1023px) {
+      .card {
+        flex-basis: 150px;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .hero {
+        padding: 45px 7%;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      button {
+        width: 120px;
+        margin: 0;
+      }
+
+      .content {
+        padding: 15px 6%;
+      }
+
+      .card {
+        flex-basis: 110px;
+        height: 75px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero">
+    <h1>Midnight Horizon</h1>
+    <p>A standed astronaut must choose between saving her crew or completing<br>
+      humanity's tast mission before the signal fades forever</p>
+
+    <div class="button">
+      <button class="play">Play</button>
+      <button class="info">More Info</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="row">
+      <h2>Trending Now</h2>
+      <div class=" cards">
+        <div class="card pink"> Neon Drift</div>
+        <div class="card blue">Silent Harbor</div>
+        <div class="card yellow">Echo Chamber</div>
+        <div class="card cyan">Last Light</div>
+        <div class="card red">Glass City</div>
+        <div class="card dark">The Long Dark</div>
+
+      </div>
+    </div>
+    <div class="row">
+      <h2>Trending Now</h2>
+      <div class=" cards">
+        <div class="card pink"> Neon Drift</div>
+        <div class="card blue">Silent Harbor</div>
+        <div class="card yellow">Echo Chamber</div>
+        <div class="card cyan">Last Light</div>
+        <div class="card red">Glass City</div>
+        <div class="card dark">The Long Dark</div>
+
+      </div>
+    </div>
+    <div class="row">
+      <h2>Trending Now</h2>
+      <div class=" cards">
+        <div class="card pink"> Neon Drift</div>
+        <div class="card blue">Silent Harbor</div>
+        <div class="card yellow">Echo Chamber</div>
+        <div class="card cyan">Last Light</div>
+        <div class="card red">Glass City</div>
+        <div class="card dark">The Long Dark</div>
+
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

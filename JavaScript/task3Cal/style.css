@@ -1,0 +1,508 @@
+/* ========================================================
+   Scientific Calculator Stylesheet
+   Modern, Sleek, Beginner-Friendly UI Design
+   ======================================================== */
+
+:root {
+    /* Color Palette */
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    --calc-bg: #1e293b;
+    --calc-border: rgba(255, 255, 255, 0.08);
+    --calc-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+
+    /* Display Theme */
+    --display-bg: #0f172a;
+    --display-text: #f8fafc;
+    --display-preview: #94a3b8;
+    --display-border: rgba(255, 255, 255, 0.06);
+
+    /* Button Colors */
+    --btn-num-bg: #334155;
+    --btn-num-hover: #475569;
+    --btn-num-text: #f8fafc;
+
+    --btn-func-bg: #1e293b;
+    --btn-func-hover: #334155;
+    --btn-func-text: #38bdf8;
+
+    --btn-op-bg: #312e81;
+    --btn-op-hover: #3730a3;
+    --btn-op-text: #a5b4fc;
+
+    --btn-clear-bg: #ef4444;
+    --btn-clear-hover: #dc2626;
+    --btn-clear-text: #ffffff;
+
+    --btn-del-bg: #f97316;
+    --btn-del-hover: #ea580c;
+    --btn-del-text: #ffffff;
+
+    --btn-equals-bg: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    --btn-equals-hover: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    --btn-equals-text: #ffffff;
+    --btn-equals-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+
+    /* Fonts */
+    --font-ui: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Transitions */
+    --trans-fast: 0.15s ease;
+    --trans-normal: 0.25s ease;
+}
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: var(--bg-gradient);
+    font-family: var(--font-ui);
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+/* Main Calculator Container Card */
+.calculator-container {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: var(--calc-bg);
+    border-radius: 24px;
+    border: 1px solid var(--calc-border);
+    box-shadow: var(--calc-shadow);
+    padding: 22px;
+    backdrop-filter: blur(16px);
+    overflow: hidden;
+    transition: transform var(--trans-normal), box-shadow var(--trans-normal);
+}
+
+.calculator-container:hover {
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.15);
+}
+
+/* Header Section */
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #818cf8;
+    text-transform: uppercase;
+}
+
+.brand-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pill-btn {
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--trans-fast);
+}
+
+.pill-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.mode-btn.active {
+    background: #4f46e5;
+    border-color: #6366f1;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+}
+
+.icon-btn {
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+/* Display Container */
+.display-container {
+    background: var(--display-bg);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    border: 1px solid var(--display-border);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.display-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 22px;
+    font-size: 12px;
+}
+
+.status-badge {
+    background: rgba(99, 102, 241, 0.2);
+    color: #a5b4fc;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.hidden {
+    display: none;
+}
+
+.expression-preview {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--display-preview);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: right;
+    max-width: 280px;
+}
+
+/* Main Display Text Input */
+.main-display {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--display-text);
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 600;
+    text-align: right;
+    padding: 4px 0;
+    letter-spacing: -0.5px;
+}
+
+/* Keypad Grid (5 columns) */
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+/* Button Base Styles */
+.btn {
+    height: 52px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--trans-fast);
+    user-select: none;
+}
+
+.btn:active, .btn.btn-active {
+    transform: scale(0.94);
+}
+
+/* Number Buttons */
+.btn-number {
+    background: var(--btn-num-bg);
+    color: var(--btn-num-text);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.btn-number:hover {
+    background: var(--btn-num-hover);
+    color: #ffffff;
+}
+
+/* Scientific Functions & Constants */
+.btn-function, .btn-constant {
+    background: var(--btn-func-bg);
+    color: var(--btn-func-text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-function:hover, .btn-constant:hover {
+    background: var(--btn-func-hover);
+    color: #7dd3fc;
+}
+
+/* Operator Buttons (+, -, ×, ÷, %) */
+.btn-operator {
+    background: var(--btn-op-bg);
+    color: var(--btn-op-text);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.btn-operator:hover {
+    background: var(--btn-op-hover);
+    color: #ffffff;
+}
+
+/* Action Buttons (Clear & DEL) */
+.btn-clear {
+    background: var(--btn-clear-bg);
+    color: var(--btn-clear-text);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.btn-clear:hover {
+    background: var(--btn-clear-hover);
+}
+
+.btn-del {
+    background: var(--btn-del-bg);
+    color: var(--btn-del-text);
+    font-weight: 600;
+    font-size: 13px;
+    gap: 4px;
+}
+
+.btn-del:hover {
+    background: var(--btn-del-hover);
+}
+
+/* Equals Button */
+.btn-equals {
+    background: var(--btn-equals-bg);
+    color: var(--btn-equals-text);
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: var(--btn-equals-shadow);
+}
+
+.btn-equals:hover {
+    background: var(--btn-equals-hover);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.6);
+}
+
+/* Footer Section */
+.calculator-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 11px;
+    color: #64748b;
+}
+
+.dot-separator {
+    color: #475569;
+}
+
+/* History Slide-In Drawer */
+.history-panel {
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    transition: right var(--trans-normal);
+}
+
+.history-panel.open {
+    right: 0;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.history-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.history-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.history-text-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color var(--trans-fast);
+}
+
+.history-text-btn:hover {
+    color: #f87171;
+    text-decoration: underline;
+}
+
+.history-close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #cbd5e1;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--trans-fast);
+}
+
+.history-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 4px;
+}
+
+/* Custom Scrollbar */
+.history-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+
+.history-item {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    text-align: right;
+    transition: all var(--trans-fast);
+}
+
+.history-item:hover {
+    background: rgba(51, 65, 85, 0.9);
+    border-color: rgba(99, 102, 241, 0.4);
+    transform: translateX(-2px);
+}
+
+.history-expr {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+.history-res {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.empty-history {
+    color: #64748b;
+    text-align: center;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .calculator-container {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .keypad-grid {
+        gap: 7px;
+    }
+
+    .btn {
+        height: 48px;
+        font-size: 14px;
+        border-radius: 12px;
+    }
+
+    .btn-number {
+        font-size: 17px;
+    }
+
+    .main-display {
+        font-size: 26px;
+    }
+}

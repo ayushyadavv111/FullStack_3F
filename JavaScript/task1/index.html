@@ -1,0 +1,36 @@
+<html>
+
+<head>
+    <title>JS Quiz Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="box">
+        <h1>JS Quiz Arena</h1>
+
+        <p id="progress">Question 1/5</p>
+        <p id="timer">Time: 30</p>
+
+        <div class="line">
+            <div id="bar"></div>
+        </div>
+
+        <h2 id="question">Question will appear here</h2>
+
+        <div id="options"></div>
+
+        <p id="explanation"></p>
+        <h3 id="score">Score: 0</h3>
+
+        <button id="next" onclick="nextQuestion()">Next</button>
+        <button onclick="restartQuiz()">Restart</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator | JavaScript Project</title>
+    <!-- Google Fonts for sleek modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator-container">
+        <!-- Calculator Header -->
+        <header class="calculator-header">
+            <div class="brand">
+                <span class="brand-badge"><i class="fa-solid fa-calculator"></i> CALC-500</span>
+                <span class="brand-title">Scientific Calculator</span>
+            </div>
+            <div class="header-actions">
+                <!-- Degree / Radian Toggle -->
+                <button id="angle-mode-btn" class="pill-btn mode-btn active" title="Toggle Degree / Radian mode">
+                    <span id="angle-mode-text">DEG</span>
+                </button>
+                <!-- History Toggle Button -->
+                <button id="history-toggle-btn" class="pill-btn icon-btn" title="View Calculation History">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Calculator Display Section -->
+        <div class="display-container">
+            <div class="display-status">
+                <span id="mode-indicator" class="status-badge">DEG</span>
+                <span id="memory-indicator" class="status-badge hidden">M</span>
+                <span id="expression-preview" class="expression-preview"></span>
+            </div>
+            <!-- Main Display showing input / answer -->
+            <input type="text" id="main-display" class="main-display" value="0" readonly>
+        </div>
+
+        <!-- Keypad Grid (5 columns: Scientific + Standard) -->
+        <div class="keypad-grid">
+            <!-- Row 1: Scientific Trig & Constants -->
+            <button class="btn btn-function" data-action="sin">sin</button>
+            <button class="btn btn-function" data-action="cos">cos</button>
+            <button class="btn btn-function" data-action="tan">tan</button>
+            <button class="btn btn-constant" data-value="π">π</button>
+            <button class="btn btn-constant" data-value="e">e</button>
+
+            <!-- Row 2: Powers, Roots & Logs -->
+            <button class="btn btn-function" data-action="square">x²</button>
+            <button class="btn btn-function" data-action="power">xʸ</button>
+            <button class="btn btn-function" data-action="sqrt">√</button>
+            <button class="btn btn-function" data-action="log">log</button>
+            <button class="btn btn-function" data-action="ln">ln</button>
+
+            <!-- Row 3: Brackets, Factorial, Reciprocal & Percent -->
+            <button class="btn btn-function" data-value="(">(</button>
+            <button class="btn btn-function" data-value=")">)</button>
+            <button class="btn btn-function" data-action="factorial">n!</button>
+            <button class="btn btn-function" data-action="reciprocal">1/x</button>
+            <button class="btn btn-operator" data-action="percent">%</button>
+
+            <!-- Row 4: Digits 7,8,9 and Action controls -->
+            <button class="btn btn-number" data-value="7">7</button>
+            <button class="btn btn-number" data-value="8">8</button>
+            <button class="btn btn-number" data-value="9">9</button>
+            <button class="btn btn-action btn-del" id="btn-del" title="Delete last character">
+                <i class="fa-solid fa-delete-left"></i> DEL
+            </button>
+            <button class="btn btn-action btn-clear" id="btn-clear" title="Clear all">AC</button>
+
+            <!-- Row 5: Digits 4,5,6 and Division & Multiplication -->
+            <button class="btn btn-number" data-value="4">4</button>
+            <button class="btn btn-number" data-value="5">5</button>
+            <button class="btn btn-number" data-value="6">6</button>
+            <button class="btn btn-operator" data-value="×">×</button>
+            <button class="btn btn-operator" data-value="÷">÷</button>
+
+            <!-- Row 6: Digits 1,2,3 and Addition & Subtraction -->
+            <button class="btn btn-number" data-value="1">1</button>
+            <button class="btn btn-number" data-value="2">2</button>
+            <button class="btn btn-number" data-value="3">3</button>
+            <button class="btn btn-operator" data-value="+">+</button>
+            <button class="btn btn-operator" data-value="−">−</button>
+
+            <!-- Row 7: Sign toggle, 0, Decimal point, Ans, and Equals -->
+            <button class="btn btn-function" data-action="toggle-sign" title="Positive/Negative">±</button>
+            <button class="btn btn-number" data-value="0">0</button>
+            <button class="btn btn-number" data-value=".">.</button>
+            <button class="btn btn-function" data-action="ans" title="Previous Answer">Ans</button>
+            <button class="btn btn-equals" id="btn-equals">=</button>
+        </div>
+
+        <!-- Helpful Keyboard hints footer -->
+        <footer class="calculator-footer">
+            <span><i class="fa-regular fa-keyboard"></i> Keyboard supported</span>
+            <span class="dot-separator">•</span>
+            <span>DEG: sin(30)=0.5</span>
+        </footer>
+
+        <!-- History Modal / Slide-in Drawer -->
+        <div id="history-panel" class="history-panel">
+            <div class="history-header">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> History</h3>
+                <div class="history-actions">
+                    <button id="clear-history-btn" class="history-text-btn" title="Clear History">Clear</button>
+                    <button id="close-history-btn" class="history-close-btn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div id="history-list" class="history-list">
+                <div class="empty-history">No calculations yet</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
